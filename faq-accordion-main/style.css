@@ -1,0 +1,169 @@
+/* =========================================================
+   CSS RESET
+   Remove browser inconsistencies and set base box-sizing,
+   margins, image behavior, form inheritance, etc.
+========================================================= */
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Increase line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* =========================================================
+   ROOT VARIABLES (Design System)
+   Custom properties for colors, fonts, spacing, sizes,
+   border-radius, shadows, and other reusable values.
+========================================================= */
+:root {
+  /* Colors */
+  --clr-white: hsl(0, 100%, 100%);
+  --clr-purple-100: hsl(275, 100%, 97%);
+  --clr-purple-600: hsl(292, 16%, 49%);
+  --clr-purple-950: hsl(292, 42%, 14%);
+
+  /* Typography */
+  --fs-body: 16px;
+
+  --ff-base: "Work Sans", sans-serif;
+
+  --fw-regular: 400;
+  --fw-semi-bold: 600;
+  --fw-bold: 700;
+}
+
+/* =========================================================
+   BASE / GLOBAL STYLES
+   Default styles for body, links, lists, images,
+   and other global element rules used site-wide.
+========================================================= */
+
+/* =========================================================
+   TYPOGRAPHY
+   Headings, paragraphs, text sizing, line-heights,
+   and text-related element styling.
+========================================================= */
+
+/* =========================================================
+   LAYOUT
+   Structural helpers like containers, grid systems,
+   flex utilities, and page-level positioning.
+========================================================= */
+
+/* =========================================================
+   COMPONENTS
+   Reusable page parts such as header, navigation,
+   footer, cards, buttons, sections, modals, etc.
+========================================================= */
+
+/* Footer */
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* =========================================================
+   FORMS
+   Inputs, labels, textareas, selects, buttons,
+   validation states, and form layouts.
+========================================================= */
+
+/* =========================================================
+   NAVIGATION
+   Menus, navbars, links, breadcrumbs,
+   and navigation-specific styling.
+========================================================= */
+
+/* =========================================================
+   UTILITIES / HELPERS
+   Small single-purpose classes like text alignment,
+   spacing helpers, visibility, and quick overrides.
+========================================================= */
+
+/* =========================================================
+   ANIMATIONS & TRANSITIONS
+   Keyframes, animation classes, hover transitions,
+   and motion-related styling.
+========================================================= */
+
+/* =========================================================
+   MEDIA QUERIES — TABLET (min-width: 768px)
+   Responsive adjustments for tablet and up.
+========================================================= */
+
+/* =========================================================
+   MEDIA QUERIES — DESKTOP (min-width: 1200px)
+   Responsive adjustments for large screens.
+========================================================= */
