@@ -79,6 +79,14 @@ h6 {
   isolation: isolate;
 }
 
+/*
+  11. Remove button styling
+*/
+button {
+  all: unset;
+  cursor: pointer; /* Re-add pointer cursor as unset removes it */
+}
+
 /* =========================================================
    ROOT VARIABLES (Design System)
    Custom properties for colors, fonts, spacing, sizes,
@@ -106,18 +114,125 @@ h6 {
    Default styles for body, links, lists, images,
    and other global element rules used site-wide.
 ========================================================= */
+body {
+  background-color: #faedff;
+}
+
+.hero {
+  background-image: url(assets/images/background-pattern-mobile.svg);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+  padding-top: 14rem;
+}
 
 /* =========================================================
    TYPOGRAPHY
    Headings, paragraphs, text sizing, line-heights,
    and text-related element styling.
 ========================================================= */
+h1,
+p,
+button {
+  font-family: var(--ff-base);
+}
 
 /* =========================================================
    LAYOUT
    Structural helpers like containers, grid systems,
    flex utilities, and page-level positioning.
 ========================================================= */
+.faq-card {
+  background-color: var(--clr-white);
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 2.5em;
+  max-width: 35em;
+  width: 80%;
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+}
+
+/* Details (FAQ Items) */
+details {
+  ::marker {
+    content: "";
+  }
+
+  /* First FAQ item */
+  &:nth-of-type(1) {
+    margin-top: 2em;
+  }
+
+  /* All FAQ items except the last */
+  &:nth-of-type(1),
+  &:nth-of-type(2),
+  &:nth-of-type(3) {
+    margin: 0;
+    padding: 1.5em 0;
+    border-bottom: 1px solid #f8eeff;
+  }
+
+  /* Last FAQ item */
+  &:nth-of-type(4) {
+    padding: 1.5em 0 0 0;
+  }
+}
+
+/* Summary (FAQ Question) */
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: hsl(292, 42%, 14%);
+  font-weight: 700;
+  cursor: pointer;
+  &:hover {
+    color: #ad28eb;
+  }
+}
+
+/* FAQ Content */
+.faqs-content {
+  margin: 0;
+  padding: 0;
+}
+
+/* Answer (FAQ Answer) */
+.answer {
+  padding: 1em 0 0 0;
+  color: #8b6990;
+}
+
+/* SVG Icons for Open/Closed States */
+details {
+  .open {
+    display: none;
+  }
+
+  &[open] .open {
+    display: inline;
+  }
+
+  &[open] .closed {
+    display: none;
+  }
+}
+
+.open,
+.closed {
+  width: 2em;
+  min-height: 1em;
+  flex-shrink: 0;
+}
+
+.heading-flex {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
 
 /* =========================================================
    COMPONENTS
@@ -162,8 +277,20 @@ h6 {
    MEDIA QUERIES — TABLET (min-width: 768px)
    Responsive adjustments for tablet and up.
 ========================================================= */
+@media (max-width: 768px) {
+  /* … */
+}
 
 /* =========================================================
-   MEDIA QUERIES — DESKTOP (min-width: 1200px)
+   MEDIA QUERIES — DESKTOP & TABLET (min-width: 768px)
    Responsive adjustments for large screens.
 ========================================================= */
+@media (min-width: 768px) {
+  .hero {
+    background-image: url(assets/images/background-pattern-desktop.svg);
+  }
+
+  .faq-card {
+    /* max-width: 680px; */
+  }
+}
